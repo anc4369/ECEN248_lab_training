@@ -86,7 +86,7 @@ P2 = (IC)' + HS
 
 Follow the general layout below when placing ICs on the breadboard. This is what the students will be directed to use in the manuals to make it easier for TAs/PTs to help and check each student.
 
-<p align='center'><img src='images/suggested-breadboard-layout-lab2.png' width='45%'><img src='images/annotated-breadboard.png' width='45%'></p>
+<p align='center'><img src='images/suggested-breadboard-layout-lab2.png' width='45%'><img src='images/annotated-breadboard.png' width='43%'></p>
 
 1. Connect Power Supply to breadboard
     - **VDD**: Connect the **red lead** of the **power supply** to the **top red power rail** on the breadboard.
@@ -111,14 +111,20 @@ Follow the general layout below when placing ICs on the breadboard. This is what
     - Usewires to connect the **VDD pins** on the IC to **VDD** and **GND pins** to **GND**.
 
 5. Implement Logic Expressions--*Check as you go*
-    - Following the suggested layout, begin using the wires to build each logic expression. Work one expression at a time.
-    - **inputs**: 
-<!-- TODO: ;; LEDs can be duds or reversed -->
-*Content coming soon.*
+    - **inputs**: Each expression shared the same inputs. All inputs can be supplied from one row per variable following the suggested layout. This allows inputs to be toggled with a single wire connected to either **VDD** (logic '1') or **GND** (logic '0').
+    - **outputs**: Each output should be connected to an LED placed according to the suggested layout. The long LED wire should connect to the output and the short wire to **GND**. When testing outputs with the multimeter, remove LEDs as they will drop the high voltages to **~0.7 V**.
+    <!-- insert image of LED?-->
+    - Build each logic expression (p0, p1, p2) *one at a time*. Make sure to use the **multimeter** to check each gate and expression **as you build**. Don't forget to turn on *channel 1* before checking voltages.  
 
-### Checking Your Circuit
-<!-- TODO: measure the output with the multimeter, show it with an LED, verify against the truth table -->
-*Content coming soon.*
+> **Debugging TIP**: **Check for VDD and GND.** Use the **multimeter** to check the **VDD** and **GND** pins of each IC. 
+
+> **Debugging TIP**: **Check LEDs.** If an LED is not lighting up when it is supposed to, first double check that it was oriented correctly. If it still does not light up, remove the LED and check the output with a **multimeter**. If the multimeter reads high, then the LED was likely broken.
+
+> **Debugging TIP**: **Check and Replace ICs.** It is possible that ICs can be damaged from previous lab sections. When you are tracing logic, if you come across a gate that is not behaving as expected after checking your wiring, you may take it to the **Equipment Checkout** to exchange it for a new one. 
+
+6. Check the Final Circuit
+    - Using the partially complete truth table, check that your circuit behaves as expected. For lab 2, students will fill out the missing rows on their own.
+    - Emphasize to students that this should NOT be their first time checking the circuit, but they should instead check and ask questions as they build.
 
 [↑ Back to contents](#contents)
 
