@@ -1,0 +1,24 @@
+# Jekyll build output (GitHub Pages builds the site itself)
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+
+# Local Ruby/Jekyll setup (only if previewing the site locally)
+.bundle/
+vendor/
+Gemfile.lock
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+desktop.ini
+*:Zone.Identifier
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
