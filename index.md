@@ -306,7 +306,7 @@ The counter outputs toggle far too quickly to see on an LED, so we will use the 
 
 #### Oscilloscope Controls
 
-The highlighted controls below are the ones used in this lab. Our lab uses the InfiniiVision 3000 series, but the 2000 series in the student manuals has a similar layout.
+The highlighted controls below are the ones used in this lab.
 
 <p align='center'><img src='images/oscilloscope.png' width='66%'></p>
 
