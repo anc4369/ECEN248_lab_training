@@ -27,12 +27,10 @@ Hands-on training for ECEN248 TAs and peer teachers. It focuses on the lab equip
 ## Before You Start
 
 ### What This Training Assumes
-<!-- TODO: basic breadboarding and Verilog knowledge -->
-*Content coming soon.*
+This training assumes introductory breadboarding and RTL experience. 
 
 ### Checking Out an ECEN248 Lab Kit
-<!-- TODO: how to check out lab equipment in Common Labs when completing the training independently; instructors should secure kits or show TAs/PTs how to check them out -->
-*Content coming soon.*
+This training is designed to be administered by the Lead TAs or isntructors who will help you secure the needed equipment. If for any reason you are completing this independently, you may go to the **Equipment Checkout** desk in the back right corner of the Common Labs and request to check out an individual ECEN 248 kit. You must ask for both the **breadboard kit** and **zybo board kit**.
 
 [↑ Back to contents](#contents)
 
@@ -53,7 +51,7 @@ All breadboarding labs will use the DC power supply to supply power to breadboar
     - To supply power to the ports, press `on` above the corresponding channel. *Wait to do this until after the breadboard is setup.*
 3. Connect the leads to the red and black port for **channel 1**
 
-> Debugging Tip: **Recognizing Shorts.** The screen reads what the power supply is actually providing. If the voltage is much lower than what was set (i.e. Supply is set to 5V but is reading ~1V), this usually indicated a **short from VDD to GND**. *Always turn off the channel before debugging the circuit and watch out for hot components*. 
+> **Debugging Tip**: **Recognizing Shorts.** The screen reads what the power supply is actually providing. If the voltage is much lower than what was set (i.e. Supply is set to 5V but is reading ~1V), this usually indicated a **short from VDD to GND**. *Always turn off the channel before debugging the circuit and watch out for hot components*. 
 
 ### Multimeter
 
@@ -73,9 +71,7 @@ All breadboarding labs will use the multimeter to measure DC voltages on the bre
 
 ## Breadboard Practice (Lab 2)
 
-### Boolean Expressions to Build
-
-Implement the following logic expressions from lab 2 on the breadboard.
+For this exercise, you will implement the following logic expressions from lab 2 on the breadboard. The expression represents the 3-bit binary profit amount (P) for a farm with Hogs (H), Chicken (I), Cows (C), and (S)
 
 #### Logic Expressions
 ```
@@ -84,7 +80,7 @@ P1 = H xor S + CI
 P2 = (IC)' + HS
 ```
 
-Follow the general layout below when placing ICs on the breadboard. This is what the students will be directed to use in the manuals to make it easier for TAs/PTs to help and check each student.
+Follow the general layout below when placing ICs (integrated circuits) on the breadboard. The manuals direct the students to use this layout to make it easier for TAs/PTs to help and check each student.
 
 <p align='center'><img src='images/suggested-breadboard-layout-lab2.png' width='45%'><img src='images/annotated-breadboard.png' width='43%'></p>
 
@@ -126,31 +122,44 @@ Follow the general layout below when placing ICs on the breadboard. This is what
     - Using the partially complete truth table, check that your circuit behaves as expected. For lab 2, students will fill out the missing rows on their own.
     - Emphasize to students that this should NOT be their first time checking the circuit, but they should instead check and ask questions as they build.
 
+<!-- TODO add truth table-->
+
 [↑ Back to contents](#contents)
 
 ---
 
 ## Lab Computer Setup
 
+Labs 5 and onwards will require access to the Linux computers in lab.
+
 ### Signing In to the Lab Computers
-<!-- TODO: log into the Linux machines -->
-*Content coming soon.*
 
-### Setting Up Your Home Directory
-<!-- TODO: link to Engineering Helpdesk "Home-Directory Setup" page -->
-*Content coming soon.*
+To use the Linux Computers in lab or access Texas A&M's CPU server, [Olympus](https://docs.ao.tamu.edu/docs/category/olympus/), you must do a one time [Home Directory Setup](https://tamuengr.atlassian.net/wiki/spaces/helpdesk/pages/1986396173/Home-Directory+Setup). The **network drive** accessed during the home directory setup will allow you to interect with the files in the home directory from your personal computer.
 
-### Accessing Your Files From Home
-<!-- TODO: Olympus / home directory as a network drive -->
-*Content coming soon.*
+After the home directory has been setup, only students who are enrolled in a course that uses the Common Labs spaces will have automatic access to the computers in lab. The ECEN248 team will request access from IT for all ECEN248 TA/PTs to use the lab computers. 
+
+Log in with your **NetID** (*NOT your UIN*) and password. 
 
 ### Getting the Starter Files
-Download the starter files: **[248NeededFiles.zip](files/248NeededFiles.zip)**
+1. Download the starter files: **[`248NeededFiles.zip`](files/248NeededFiles.zip)**
+2. Unzip the files to a new folder, `VerilogFiles`
+```sh
+mkdir VerilogFiles
+unzip ~/Downloads/248NeededFiles.zip -d ~/VerilogFiles/ 
+```
+3. Create a workspace for your experiment files from your home directory:
+```sh
+mkdir ecen248
+```
 
-<!-- TODO: unzip into the ECEN248 folder; copy testbenches into a project like the lab manual asks:
+The lab manuals will teach students how to copy provided files into folder by first moving to the destination folder and using the `.` shorthand to signify copy item to my current directory..
+```sh
 cd <project_folder>
-cp <testbench_file> . -->
-*Content coming soon.*
+cp <testbench_file1.v> .
+cp <another_needed_file> . 
+...
+```
+> **Debugging TIP**: For many students, this will be their first time interacting with a Linux machine. Common mistakes are missing spaces or period, missing the first `/`, and forgetting to press `Enter` between commands. 
 
 [↑ Back to contents](#contents)
 
@@ -158,43 +167,91 @@ cp <testbench_file> . -->
 
 ## Vivado Projects
 
-### Starting Vivado and Creating a Project
-<!-- TODO: start Vivado, new project, add design sources / testbenches / XDC -->
-*Content coming soon.*
+Vivado is a platform for coding RTL and running simulation and synthesis for FPGAs. For all labs using Vivado (labs 5-11), the steps to start Vivado and create a new project will remain the same. 
 
-### Vivado Freezes When Choosing a Project Location
-<!-- TODO: clicking the three dots freezes Vivado. Fix: kill Vivado and restart; type the folder location instead. List other freezing scenarios. -->
-*Content coming soon.*
+An [ECEN248 troubleshooting webpage](https://tamu-ecen248.github.io/ECEN248_lab_troubleshooting/) will be available to students to help with common bugs in labs. Before the start of lab 5, you should use the page to familiarize yourself with the common bugs and fixes to be ready for.
+
+### Starting Vivado
+1. Open a new terminal window
+2. Run the following commands:
+    ```sh
+    source /opt/coe/Xilinx/Vivado/2023.1/settings64.sh
+    vivado
+    ```
+### Creating a Project
+1. In Vivado, go to `New Project` and click `Next`
+2. Add the **project name** `ECEN248_Lab_Training`
+3. To select the `ecen248` folder as your **project location**, you must **type** it manually. 
+> **Do NOT press he three dots when choosing a project location**. This will cause Vivado to freeze. Anytime Vivado freezes, go to `System Monitor`, rght click on Vivado, select `kill`, and restart Vivado.
+3. Press `Next` until you get to Default Part. 
+4. Under `Boards`, select the **[Zybo Z7-10 FPGA board](https://digilent.com/reference/_media/reference/programmable-logic/zybo-z7/zybo-z7_rm.pdf)**.
+> **Debugging TIP**: If you or a student cannot find the board, visit: [ECEN248_lab_troublshooting/Cannot_Find_Zybo_Board](https://tamu-ecen248.github.io/ECEN248_lab_troubleshooting/Cannot_Find_Zybo_board.html)
+5. Press `Next` then `Finish`.
 
 [↑ Back to contents](#contents)
 
 ---
 
-## Lab 8 Part 1: Clock Divider
+## Verilog, Synthesis, and Oscilloscope Practice (Lab 8--experiment part 1)
 
-### Overview
-<!-- TODO: practice RTL coding and synthesis with the Lab 8 clock divider -->
-*Content coming soon.*
+Lab 8 covers all of the different exercises in labs 5-11, so we will use this to prepare for the Verilog labs. For experiment part 1, you will create a clock divider in Verilog, synthesize it to the **[Zybo Z7-10 FPGA board](https://digilent.com/reference/_media/reference/programmable-logic/zybo-z7/zybo-z7_rm.pdf)**, and observe the signal traces using the **Logic Analyzer** on the **Oscilloscope**.
 
 <p align='center'><img src='images/ECEN248_lab8_overview.png' width='66%'></p>
 
-### Programming the Zybo Board
-*Content coming soon.*
+### 1. Create clock_divider.v
+1. With the project open, go to `file` -> `Add Sources` -> Select `Add or create **design** sources` -> `Next` -> `Create File`
+2. For the **file name**, type `clock_divider`. *Do not include a file extension--`.v` will automatically be appended to the name.*
+3. Type the following code into `clock_divider.v`:
+```v
+module clock_divider(ClkOut, ClkIn);
+ 
+    output wire [3:0] ClkOut; // four different slow clks
+    input wire ClkIn; // fast Clk signal
+    
+    parameter n=5; 
+    reg [n:0] Count;
 
-### Measuring the Output
-<!-- TODO: with the board programmed, use the logic analyzer to finish part 1 (see Oscilloscope and Logic Analyzer section) -->
-*Content coming soon.*
+    // counter
+    always @(posedge ClkIn)
+        Count <= Count + 1;
 
-[↑ Back to contents](#contents)
+    assign ClkOut [3:0] = Count [n:n-3]; // take top 4 MSBs of count
+endmodule 
+```
 
----
+### 2. Synthesizing Design and Programming the Zybo Board
+To program the Zybo Board, the design source needs a corresponding **XDC** file (Constraint file). The XDC for this lab is provided in the starter code. Complete [Getting the Starter Files](#Getting the Starter Files) if you havn't already.
 
-## Oscilloscope and Logic Analyzer
+1. **Copy** the XDC file to the **project folder** (*this does not add it to the project yet*)
+    ```sh
+    cd ~/ecen248/ECEN248_Lab_Training
+    cp ~/VerilogFiles/clock_divider.XDC
+    ```
+2. **Add** the XDC file to the **project**
+    - With the project open, go to `file` -> `Add Sources` -> Select `Add or create **design** sources` -> `Next` -> `Add File`
+    - Select the XDC file
+3. **Generate Bitstream** (run synthesis)
+    - Make sure the **Design Source** is set as top. It should be bolded with the 3 boxes next to the name. To set it as top, right click on the file name and click `set as top`.
+    - Then go to `Flow` -> `Generate Bistream`. This will take a few minutes.
+> **Debugging Tip**: **Synthesis Failure.** If you or a student enounter difficulties generating a bitstream, visit: [Bistream Fails to Generate](https://tamu-ecen248.github.io/ECEN248_lab_troubleshooting/Bitstream_Fails_to_Generate.html)
+4. **Program the Zybo Board**
+    - Connect the **Data cable** and **power cable** to the Zybo board. The data cable will connect to a USB-A port on the computer. Make sure the Zybo board is on (the red LED will on).
+    <p align='center'><img src='images/Zybo-z7-10-cable-connections.png' width='66%'></P>
+    - In the **Flow Manager** on the left hand side, click `Open Hardware Manager` -> `Open New Target` -> `Next` -> `Local Server` -> `Next`
+    - Click the **Diligent** entry under **Hardware Targes**
+> **Debugging Tip**: **Cannot Connect to Zybo Board.** If there are no targets available or you fail to open the winder, visit: [Cannot Connect to Zybo Board](https://tamu-ecen248.github.io/ECEN248_lab_troubleshooting/Cannot_Connect_to_Zybo_Board.html)
+    - Click `Program Device`. The LED on the board should turn **green** upon successful programming.
+
+### 3. Measuring the Output with the Logic Analyzer (Oscilloscope)
+
+With the Zyo board programmed, 
 
 ### Connecting the Logic Analyzer Cables
 *Content coming soon.*
 
-<p align='center'><img src='images/LogicAnalyzerCables.jpeg' width='66%'></p>
+<p align='center'><img src='images/LogicAnalyzerCableGroups.jpeg' width='45%'><img src='images/LogicAnalyzerCables.jpeg' width='45%'></p>
+
+<p align='center'><img src='images/LogicAnalyzerCableConnector.jpeg' width='26%'><img src='images/LogicAnalyzerCable3_4ths.jpeg' width='25%'><img src='images/LogicAnalyzerCableProfile.jpeg' width='39%'></p>
 
 ### Controls
 <!-- TODO: horizontal knob, Default Setup, Digital key, far-right knobs, Cursors key and knob -->
@@ -212,6 +269,7 @@ cp <testbench_file> . -->
 
 ## Lab 8 Part 2: Hierarchical Design
 
+<!--TODO: dont forget to disable other XDC-->
 ### Overview
 <!-- TODO: hierarchical design and Zybo board programming -->
 *Content coming soon.*
@@ -226,31 +284,7 @@ cp <testbench_file> . -->
 
 ---
 
-## Debugging Scenarios
-
-These exercises cause common student bugs on purpose so you can recognize them in lab.
-
-### Vivado Freezes
+### Accessing Olympus Software from Home
+<!-- TODO: Olympus / home directory as a network drive -->
 *Content coming soon.*
 
-### Module Name Does Not Match the Testbench
-*Content coming soon.*
-
-### Design Source Set as Top During Simulation
-*Content coming soon.*
-
-### Wrong Testbench Set as Top
-*Content coming soon.*
-
-### Testbench Set as Top During Synthesis
-*Content coming soon.*
-
-### Port Bit Width Mismatch With the XDC
-*Content coming soon.*
-
-### .Xil Input/Output Error or Synthesis Stuck Queuing
-See the [troubleshooting site](https://anc4369.github.io/ECEN248_lab_troubleshooting/Bitstream_Fails_to_Generate.html), Bitstream Fails to Generate, item C.
-
-*Content coming soon.*
-
-[↑ Back to contents](#contents)
