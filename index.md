@@ -289,12 +289,12 @@ The counter outputs toggle far too quickly to see on an LED, so we will use the 
     set_property PACKAGE_PIN V15 [get_ports {ClkOut[1]}]
     ```
 
-    | Signal | JC Pin | Logic Analyzer Channel |
+    <!-- | Signal | JC Pin | Logic Analyzer Channel |
     |---|---|---|
     | `ClkOut[0]` | `W15` | Channel 0 |
     | `ClkOut[1]` | `V15` | Channel 1 |
     | `ClkOut[2]` | `T10` | Channel 2 |
-    | `ClkOut[3]` | `T11` | Channel 3 |
+    | `ClkOut[3]` | `T11` | Channel 3 | -->
 
     > **Debugging Tip**: The signals are **not mapped to the JC pins in order**. Students who wire the pins left to right without reading the XDC will see their clock signals out of order.
 
@@ -385,14 +385,6 @@ For experiment part 2, you will build a three-bit up-counter from half adders an
 
 <p align='center'><img src='images/lab8_toplevel_schematic.png' width='66%'></p>
 
-The design is made of modules inside of modules (hierarchical design):
-```
-top_level                 (top_level.v)  <- set as top for synthesis
-├── clock_divider         (clock_divider.v)
-└── up_counter            (up_counter.v)
-    └── Threebit_counter  (up_counter.v)
-        └── half_adder x3 (half_adder.v)
-```
 
 ### 1. Disable the Part 1 XDC
 Part 2 uses a new XDC, `top_level.xdc`. In the `Sources` window under `Constraints`, right click `clock_divider.xdc` and select `Disable File`.
