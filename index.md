@@ -4,12 +4,6 @@ title: Home
 
 # ECEN248 Lab Training
 
-Hands-on training for ECEN248 TAs and peer teachers. It focuses on the lab equipment and software rather than specific labs, and on recognizing common student bugs.
-
-**Starter files:** [248NeededFiles.zip](files/248NeededFiles.zip)
-
-**Before training:** review the [ECEN248 Lab Troubleshooting](https://anc4369.github.io/ECEN248_lab_troubleshooting/) site.
-
 ## Contents
 
 1. [Before You Start](#before-you-start)
