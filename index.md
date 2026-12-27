@@ -45,7 +45,7 @@ All breadboarding labs will use the DC power supply to supply power to breadboar
     - To supply power to the ports, press `on` above the corresponding channel. *Wait to do this until after the breadboard is setup.*
 3. Connect the leads to the red and black port for **channel 1**
 
-> **Debugging Tip**: **Recognizing Shorts.** The screen reads what the power supply is actually providing. If the voltage is much lower than what was set (i.e. Supply is set to 5V but is reading ~1V), this usually indicated a **short from VDD to GND**. *Always turn off the channel before debugging the circuit and watch out for hot components*. 
+> **Debugging Tip**: **Recognizing Shorts.** The screen reads what the power supply is actually providing. If the voltage is much lower than what was set (i.e. Supply is set to 5V but is reading ~1V), this usually indicates a **short from VDD to GND**. *Always turn off the channel before debugging the circuit and watch out for hot components*. 
 
 ### Multimeter
 
@@ -190,8 +190,6 @@ An [ECEN248 troubleshooting webpage](https://tamu-ecen248.github.io/ECEN248_lab_
 
 Lab 8 covers all of the different exercises in labs 5-11, so we will use this to prepare for the Verilog labs. For experiment part 1, you will create a clock divider in Verilog, synthesize it to the **[Zybo Z7-10 FPGA board](https://digilent.com/reference/_media/reference/programmable-logic/zybo-z7/zybo-z7_rm.pdf)**, and observe the signal traces using the **Logic Analyzer** on the **Oscilloscope**.
 
-<p align='center'><img src='images/ECEN248_lab8_overview.png' width='66%'></p>
-
 ### 1. Create clock_divider.v
 1. With the project open, go to `file` -> `Add Sources` -> Select `Add or create **design** sources` -> `Next` -> `Create File`
 2. For the **file name**, type `clock_divider`. *Do not include a file extension--`.v` will automatically be appended to the name.*
@@ -238,7 +236,9 @@ To program the Zybo Board, the design source needs a corresponding **XDC** file 
 
 ### 3. Measuring the Output with the Logic Analyzer (Oscilloscope)
 
-With the Zyo board programmed, 
+We will use the following setup to 
+
+<p align='center'><img src='images/ECEN248_lab8_overview.png' width='66%'></p>
 
 ### Connecting the Logic Analyzer Cables
 *Content coming soon.*
@@ -247,12 +247,12 @@ With the Zyo board programmed,
 
 <p align='center'><img src='images/LogicAnalyzerCableConnector.jpeg' width='26%'><img src='images/LogicAnalyzerCable3_4ths.jpeg' width='25%'><img src='images/LogicAnalyzerCableProfile.jpeg' width='39%'></p>
 
+<p align='center'><img src='images/LogicAnalyzerPort.jpeg' width='45%'></p>
+
 ### Controls
 <!-- TODO: horizontal knob, Default Setup, Digital key, far-right knobs, Cursors key and knob -->
 *Content coming soon.*
-
-<p align='center'><img src='images/LogicAnalyzerControls.jpeg' width='66%'></p>
-
+<p align='center'><img src='images/oscilloscope.png' width='66%'></p>
 ### Oscilloscopes Without a Touchscreen
 <!-- TODO: softkeys, Entry knob, Back button, cursor mode, turning one digital channel on/off -->
 *Content coming soon.*
