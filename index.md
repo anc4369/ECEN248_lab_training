@@ -1,5 +1,5 @@
 ---
-title: Home
+title: ECEN248 Lab Training
 ---
 
 # ECEN248 Lab Training
