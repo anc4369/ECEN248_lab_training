@@ -22,7 +22,7 @@ title: Home
 This training assumes introductory breadboarding and RTL experience.
 
 ### Checking Out an ECEN248 Lab Kit
-This training is designed to be administered by the Lead TAs or instructors who will help you secure the needed equipment. If for any reason you are completing this independently, you may go to the **Equipment Checkout** desk in the back right corner of the Common Labs and request to check out an individual ECEN 248 kit. You must ask for both the **breadboard kit** and **zybo board kit**.
+This training is designed to be administered by the Lead TAs or instructors who will help you secure the needed equipment. If for any reason you are completing this independently, you may go to the **Equipment Checkout** desk in the back right corner of the Common Labs and request to check out an individual ECEN 248 kit. You must ask for both the **breadboard kit** and **Zybo board kit**.
 
 [↑ Back to contents](#contents)
 
@@ -40,10 +40,10 @@ All breadboarding labs will use the DC power supply to supply power to breadboar
 2. Set **channel 1** to **5V, 0.1A**. These are the settings for all breadboarding labs.
     - Use the numbered softkeys to switch between channels.
     - Type the value and press `enter` to update the value.
-    - To supply power to the ports, press `on` above the corresponding channel. *Wait to do this until after the breadboard is setup.*
+    - To supply power to the ports, press `on` above the corresponding channel. *Wait to do this until after the breadboard is set up.*
 3. Connect the leads to the red and black port for **channel 1**.
 
-> **Debugging Tip**: **Recognizing Shorts.** The screen reads what the power supply is actually providing. If the voltage is much lower than what was set (i.e. Supply is set to 5V but is reading ~1V), this usually indicates a **short from VDD to GND**. *Always turn off the channel before debugging the circuit and watch out for hot components*.
+> **Debugging Tip**: **Recognizing Shorts.** The screen reads what the power supply is actually providing. If the voltage is much lower than what was set (e.g. supply is set to 5V but is reading ~1V), this usually indicates a **short from VDD to GND**. *Always turn off the channel before debugging the circuit and watch out for hot components*.
 
 ### Multimeter
 
@@ -69,7 +69,7 @@ For this exercise, you will implement the following logic expressions from lab 2
 ```
 P0 = I + H + CS
 P1 = H xor S + CI
-P2 = (IC)' + HS
+P2 = I'C + HS
 ```
 
 Follow the general layout below when placing ICs (integrated circuits) on the breadboard. The manuals direct the students to use this layout to make it easier for TAs/PTs to help and check each student.
@@ -102,7 +102,7 @@ Follow the general layout below when placing ICs (integrated circuits) on the br
 
 5. Implement Logic Expressions--*Check as you go*
     - **inputs**: Each expression shares the same inputs. All inputs can be supplied from one row per variable following the suggested layout. This allows inputs to be toggled with a single wire connected to either **VDD** (logic '1') or **GND** (logic '0').
-    - **outputs**: Each output should be connected to an LED placed according to the suggested layout. The long LED wire should connect to the output and the short wire to **GND**. When testing outputs with the multimeter, remove LEDs as they will drop the high voltages to **~0.7 V**.
+    - **outputs**: Each output should be connected to an LED placed according to the suggested layout. The long LED wire should connect to the output and the short wire to **GND**. When testing outputs with the multimeter, remove LEDs as they will drop the high voltages to **~2 V**.
     <!-- insert image of LED?-->
     - Build each logic expression (P0, P1, P2) *one at a time*. Make sure to use the **multimeter** to check each gate and expression **as you build**. Don't forget to turn on *channel 1* before checking voltages.
 
@@ -116,7 +116,21 @@ Follow the general layout below when placing ICs (integrated circuits) on the br
     - Using the partially complete truth table, check that your circuit behaves as expected. For lab 2, students will fill out the missing rows on their own.
     - Emphasize to students that this should NOT be their first time checking the circuit, but they should instead check and ask questions as they build.
 
-<!-- TODO add truth table-->
+#### Partial Truth Table (Lab 2)
+
+| S | I | H | C | P2 | P1 | P0 |
+|---|---|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 0 | 0 | 0 | 1 | 1 | 0 | 0 |
+| 0 | 0 | 1 | 0 | 0 | 1 | 1 |
+| 0 | 0 | 1 | 1 | 1 | 1 | 1 |
+| 0 | 1 | 0 | 0 | 0 | 0 | 1 |
+| 0 | 1 | 0 | 1 | 0 | 1 | 1 |
+| 0 | 1 | 1 | 0 | 0 | 1 | 1 |
+| 1 | 0 | 0 | 0 | 0 | 1 | 0 |
+| 1 | 0 | 0 | 1 | 1 | 1 | 1 |
+| 1 | 0 | 1 | 0 | 1 | 0 | 1 |
+| 1 | 1 | 0 | 0 | 0 | 1 | 1 |
 
 [↑ Back to contents](#contents)
 
@@ -128,9 +142,9 @@ Labs 5 and onwards will require access to the Linux computers in lab.
 
 ### Signing In to the Lab Computers
 
-To use the Linux Computers in lab or access Texas A&M's CPU server, [Olympus](https://docs.ao.tamu.edu/docs/category/olympus/), you must do a one time [Home Directory Setup](https://tamuengr.atlassian.net/wiki/spaces/helpdesk/pages/1986396173/Home-Directory+Setup). The **network drive** accessed during the home directory setup will allow you to interact with the files in the home directory from your personal computer.
+To use the Linux Computers in lab or access [Olympus](https://docs.ao.tamu.edu/docs/hpc/olympus.ece.tamu.edu/olympus_acad_info) (`olympus.ece.tamu.edu`), the computing cluster used for ECEN course labs, you must do a one time [Home Directory Setup](https://tamuengr.atlassian.net/wiki/spaces/helpdesk/pages/1986396173/Home-Directory+Setup). The **network drive** accessed during the home directory setup will allow you to interact with the files in the home directory from your personal computer.
 
-After the home directory has been setup, only students who are enrolled in a course that uses the Common Labs spaces will have automatic access to the computers in lab. The ECEN248 team will request access from IT for all ECEN248 TA/PTs to use the lab computers.
+After the home directory has been set up, only students who are enrolled in a course that uses the Common Labs spaces will have automatic access to the computers in lab. The ECEN248 team will request access from IT for all ECEN248 TA/PTs to use the lab computers.
 
 Log in with your **NetID** (*NOT your UIN*) and password.
 
@@ -170,7 +184,7 @@ cp <another_needed_file> .
 
 Vivado is a platform for coding RTL and running simulation and synthesis for FPGAs. For all labs using Vivado (labs 5-11), the steps to start Vivado and create a new project will remain the same.
 
-An [ECEN248 troubleshooting webpage](https://tamu-ecen248.github.io/ECEN248_lab_troubleshooting/) will be available to students to help with common bugs in labs. Before the start of lab 5, you should use the page to familiarize yourself with the common bugs and fixes to be ready for.
+An [ECEN248 troubleshooting webpage](https://tamu-ecen248.github.io/ECEN248_lab_troubleshooting/) will be available to students to help with common bugs in labs. Before the start of lab 5, you should use the page to familiarize yourself with the common bugs and fixes so you are ready for them.
 
 ### Starting Vivado
 1. Open a new terminal window
@@ -267,15 +281,16 @@ The counter outputs toggle far too quickly to see on an LED, so we will use the 
 1. **Turn off the Zybo board** before connecting anything to it.
 2. Connect the large end of the logic analyzer cable to the `DIGITAL` port on the front of the oscilloscope. Both the port and the cable connector have a **notch on the top** that must be aligned.
 
-    <p align='center'><img src='images/LogicAnalyzerPort.jpeg' width='45%'></p>
+    <p align='center'><img src='images/LogicAnalyzerPort.jpeg' width='52%'><img src='images/LogicAnalyzerCableConnector.jpeg' width='43%'></p>
 
     > **Debugging Tip**: Check that none of the pins in the port or connector are bent before plugging it in. If they are, notify lab staff.
 
 3. Find **channels 0-3** on the other end of the cable using the labeled channel groups. Each channel ends in a connector with a **signal** wire and a **GND** wire.
 
     <p align='center'><img src='images/LogicAnalyzerCableGroups.jpeg' width='45%'><img src='images/LogicAnalyzerCables.jpeg' width='45%'></p>
+    
 
-    <p align='center'><img src='images/LogicAnalyzerCableConnector.jpeg' width='26%'><img src='images/LogicAnalyzerCable3_4ths.jpeg' width='25%'><img src='images/LogicAnalyzerCableProfile.jpeg' width='39%'></p>
+    <p align='center'><img src='images/LogicAnalyzerCableProfile.jpeg' width='57%'><img src='images/LogicAnalyzerCable3_4ths.jpeg' width='38%'></p>
 
     > **Debugging Tip**: Trace each wire from its labeled group to the end of the channel. If the wires get tangled, the signals will show up in the wrong order on the screen.
 
@@ -288,14 +303,7 @@ The counter outputs toggle far too quickly to see on an LED, so we will use the 
     ```tcl
     set_property PACKAGE_PIN V15 [get_ports {ClkOut[1]}]
     ```
-
-    <!-- | Signal | JC Pin | Logic Analyzer Channel |
-    |---|---|---|
-    | `ClkOut[0]` | `W15` | Channel 0 |
-    | `ClkOut[1]` | `V15` | Channel 1 |
-    | `ClkOut[2]` | `T10` | Channel 2 |
-    | `ClkOut[3]` | `T11` | Channel 3 | -->
-
+    
     > **Debugging Tip**: The signals are **not mapped to the JC pins in order**. Students who wire the pins left to right without reading the XDC will see their clock signals out of order.
 
 5. Use the breadboard and wires to make the connections in the schematic below:
@@ -324,7 +332,6 @@ The highlighted controls below are the ones used in this lab.
     - Push again to confirm.
     - Turn to move your selection.
 
-<!-- <p align='center'><img src='images/LogicAnalyzerControls.jpeg' width='40%'></p> -->
 
 #### Setting Up the Logic Analyzer
 
@@ -342,7 +349,7 @@ Read the waveforms from bottom to top as a binary number. The bottom signal (`Cl
 
 <p align='center'><img src='images/ECEN248_lab8_ClockSignal.png' width='66%'></p>
 
-> **Debugging Tip**: **Signals Out of Order.** If the count does not go up by 1 at each step, the channels are likely out of order. Check the wiring against the XDC table above, then check for tangled wires in the cable.
+> **Debugging Tip**: **Signals Out of Order.** If the count does not go up by 1 at each step, the channels are likely out of order. Check the wiring against `clock_divider.xdc`, then check for tangled wires in the cable.
 
 > **Debugging Tip**: **No Signals.** Make sure the board was programmed *after* it was turned on, `Run/Stop` was set to green to capture, and every channel's GND wire is connected to the JC GND.
 
@@ -389,7 +396,7 @@ For experiment part 2, you will build a three-bit up-counter from half adders an
 ### 1. Disable the Part 1 XDC
 Part 2 uses a new XDC, `top_level.xdc`. In the `Sources` window under `Constraints`, right click `clock_divider.xdc` and select `Disable File`.
 
-> **Debugging Tip**: Only **one** XDC should be active. The part 1 XDC maps ports (`ClkIn`, `ClkOut`) that do not exist in `top_level`, which will cause errors during synthesis.
+> **Debugging Tip**: Only **one** XDC should be active. The part 1 XDC maps ports (`ClkIn`, `ClkOut`) that do not exist in `top_level`, which causes critical warnings that make real XDC errors harder to spot.
 
 ### 2. Create the Design Sources
 1. Create `half_adder.v` using **dataflow** Verilog (`assign` statements):
@@ -516,9 +523,9 @@ Part 2 uses a new XDC, `top_level.xdc`. In the `Sources` window under `Constrain
     create_clock -add -name sys_clk_pin -period 8.00 -waveform {0 4} [get_ports FastClk]
     ```
 
-> **Debugging Tip**: **XDC Typos.** XDC files are notorious for hard-to-catch typos. Copy a working line and only change the pin name (i.e. `G15`) and port name (i.e. `SWs[0]`) instead of typing each line from scratch. Port names must match the Verilog **exactly**--`fastclk` will not match `FastClk`.
+> **Debugging Tip**: **XDC Typos.** XDC files are notorious for hard-to-catch typos. Copy a working line and only change the pin name (e.g. `G15`) and port name (e.g. `SWs[0]`) instead of typing each line from scratch. Port names must match the Verilog **exactly**--`fastclk` will not match `FastClk`.
 
-> **Debugging Tip**: **Bit Widths.** Every port in the XDC must exist in the top module with the same bit width. Simulation will not catch an extra or missing bit, but synthesis will.
+> **Debugging Tip**: **Bit Widths.** Every bit of every port in the top module must be assigned a pin in the XDC. If a port is one bit too wide, simulation will not complain, but the bitstream will fail to generate because of the unassigned pin.
 
 ### 5. Program and Test the Zybo Board
 1. Make sure `top_level` is set as top under `Design Sources` and only `top_level.xdc` is enabled, then `Generate Bitstream`.
